@@ -27,7 +27,16 @@ Here is a sample request:
 
 The **Columns** in the request above, which are sent Base64 encoded, correspond to the following JSON string:
 ```
-[{"name":"RecordID","field":"Location.RecordID"},{"name":"CreationDate","field":"Location.CreationDate"},{"name":"LastUpdateDate","field":"Location.LastUpdateDate"},{"name":"TimeStamp","field":"Location.TimeStamp"},{"name":"LocationName","field":"Location.LocationName"},{"name":"City","field":"Location.City"},{"name":"Country","field":"Location.Country"},{"name":"GeoLocation","field":"Location.GeoLocation"},{"name":"Locale","field":"Location.Locale"}]```
+[{"name":"RecordID","field":"Location.RecordID"},
+{"name":"CreationDate","field":"Location.CreationDate"},
+{"name":"LastUpdateDate","field":"Location.LastUpdateDate"},
+{"name":"TimeStamp","field":"Location.TimeStamp"},
+{"name":"LocationName","field":"Location.LocationName"},
+{"name":"City","field":"Location.City"},
+{"name":"Country","field":"Location.Country"},
+{"name":"GeoLocation","field":"Location.GeoLocation"},
+{"name":"Locale","field":"Location.Locale"}]
+```
 
 And the corresponding response:
 
