@@ -6,16 +6,29 @@ The POST request payload must include the following arguments/attributes:
 - **Columns**: a JSON Array describing columns and data to retrieve for each record resulting from the query _(Base64 encoded)_
 - **StartRec**: starting record # to return, from the resulting record set
 - **NumRecs**: max # of records to return, from the resulting record set (if empty or set to -1, indicates the total numer of records selected)
-- **FilterOptions**: Record filter JS44D query string, applied to the query results to further filter down the record selection to return
+- **FilterOptions**: Record filter is also a JS44D query string, applied to the query results to further filter down the record selection to return
 - **OrderBy**: a JS44D order by string (see documentation here), indicating the fields to sort the resulting record set
 
 The Table name must be a valid table in the host database structure.
 
 The JS44D **QueryString** is used to select the records to return. To that selection the **FilterOptions**, if non empty, will be applied to eventually further reduce the selected record set. The **OrderBy** instruction, again if not empty, are then applied to the final record set. **StartRec** and **NumRecs** are then used to delimit the records to be sent back to the requester.
 
+**StartRec** and **NumRecs** are useful if you want to implement paging when retrieving records from the database. It is used to define the portion of records to return from the selected record set.
+
 The **Columns** array lists the fields, or calculated values, to be sent back in the response. Each entry in the array is a JSON object with the following possible attributes:
 - **name**: the attribute name to use in the response JSON object (usually the field name)
-- **field**:
-- **formula**:
-- **joinFK**:
-- **joinPK**:
+- **field**: the name of the field to pick the data do send back; it can be in the long dot notation format as "Table.Field", which allows one to retrieve data from related records (see below)
+- **formula**: instead of a field, it is possible to return a calculated value; this attribute can be any valid 4D Formula that returns a string value; when executed, the current record from the selected set is in memory, as well as any related one records
+- **joinFK** & **joinPK**: those attributes indicate a field in the 'main' table (_joinFK_) and one in a related table (_joinPK_); those values must be in the long dot notation format, and are used to retrieve a related record (examples below)
+
+Here is a sample request:
+
+![https://gyazo.com/344a369a89993de6b45d6677a97e6499](https://i.gyazo.com/344a369a89993de6b45d6677a97e6499.png)
+
+The **Columns** in the request above, which are sent Base64 encoded, correspond to the following JSON string:
+```
+[{"name":"RecordID","field":"Location.RecordID"},{"name":"CreationDate","field":"Location.CreationDate"},{"name":"LastUpdateDate","field":"Location.LastUpdateDate"},{"name":"TimeStamp","field":"Location.TimeStamp"},{"name":"LocationName","field":"Location.LocationName"},{"name":"City","field":"Location.City"},{"name":"Country","field":"Location.Country"},{"name":"GeoLocation","field":"Location.GeoLocation"},{"name":"Locale","field":"Location.Locale"}]```
+
+And the corresponding response:
+
+![https://gyazo.com/3c59ff5a8540718b3b3601a60f282c22](https://i.gyazo.com/3c59ff5a8540718b3b3601a60f282c22.png)
