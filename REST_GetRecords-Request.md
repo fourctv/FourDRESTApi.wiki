@@ -38,6 +38,6 @@ The **Columns** in the request above, which are sent Base64 encoded, correspond 
 {"name":"Locale","field":"Location.Locale"}]
 ```
 
-And the corresponding response:
+And the response to the request above would look something like:
 
 ![https://gyazo.com/3c59ff5a8540718b3b3601a60f282c22](https://i.gyazo.com/3c59ff5a8540718b3b3601a60f282c22.png)
