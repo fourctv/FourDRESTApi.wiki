@@ -22,7 +22,7 @@ The Request returns a JSON object with the following attributes:
   - groups: the contents of the Array returned by ** users_GetUserGroups**
   - key: the **Session Token** to be sent back in all further requests
 
-Here is a sample payload sent on a call to ** REST_Authenticate**:
+Here is a sample payload sent on a call to **REST_Authenticate**:
 
 ![https://gyazo.com/3cccf31bc3f140aae0e4a67f95cd87d9](https://i.gyazo.com/3cccf31bc3f140aae0e4a67f95cd87d9.png)
 
