@@ -29,3 +29,5 @@ Here is a sample payload sent on a call to **REST_Authenticate**:
 And a sample response from the request above:
 
 ![https://gyazo.com/3fdff852fc4f5ed421ce771a3507ac4b](https://i.gyazo.com/3fdff852fc4f5ed421ce771a3507ac4b.png)
+
+_(additional attributes on the example above are used by the target application)_
