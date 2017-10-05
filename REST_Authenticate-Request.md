@@ -21,3 +21,11 @@ The Request returns a JSON object with the following attributes:
   - options: the contents of the Object returned by **users_GetUserOptions**
   - groups: the contents of the Array returned by ** users_GetUserGroups**
   - key: the **Session Token** to be sent back in all further requests
+
+Here is a sample payload sent on a call to ** REST_Authenticate**:
+
+![https://gyazo.com/3cccf31bc3f140aae0e4a67f95cd87d9](https://i.gyazo.com/3cccf31bc3f140aae0e4a67f95cd87d9.png)
+
+And a sample response from the request above:
+
+![https://gyazo.com/3fdff852fc4f5ed421ce771a3507ac4b](https://i.gyazo.com/3fdff852fc4f5ed421ce771a3507ac4b.png)
