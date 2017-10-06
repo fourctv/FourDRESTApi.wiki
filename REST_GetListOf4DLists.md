@@ -8,9 +8,8 @@ The Request returns a JSON object with the following attributes:
 - **listNames**: an Array of strings with the names for all Choice Lists in the database.
 
 <br/>
-Here is a sample response from the request above:
+Here is a sample response from a **REST_GetListOf4DLists** request:
 
 ```
 {"listCount":4,"listNames":["ListOfTables","Test List","List2","List3"]}
 ```
-
