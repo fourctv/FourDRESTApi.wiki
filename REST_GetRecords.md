@@ -1,4 +1,4 @@
-This HTTP Request is used to retrieve a set of records from a 4D Database. It takes a query string and will send back the result of that query.
+The **REST_GetRecords** HTTP Request is used to retrieve a set of records from a 4D Database. It takes a query string and will send back the result of that query.
 
 The POST request payload must include the following arguments/attributes:
 - **TableName**: name of the table to get records from
@@ -11,7 +11,7 @@ The POST request payload must include the following arguments/attributes:
 
 The Table name must be a valid table in the host database structure.
 
-The JS44D **QueryString** is used to select the records to return. To that selection the **FilterOptions**, if non empty, will be applied to eventually further reduce the selected record set. The **OrderBy** instruction, again if not empty, are then applied to the final record set. **StartRec** and **NumRecs** are then used to delimit the records to be sent back to the requester.
+The JS44D **QueryString** is used to select the records to return. To that selection the **FilterOptions**, if non empty, will be applied to eventually further reduce the selected record set. The **OrderBy** instruction, again if not empty, is then applied to the final record set. **StartRec** and **NumRecs** are then used to delimit the records to be sent back in the request's response.
 
 **StartRec** and **NumRecs** are useful if you want to implement paging when retrieving records from the database. It is used to define the portion of records to return from the selected record set.
 
@@ -20,6 +20,15 @@ The **Columns** array lists the fields, or calculated values, to be sent back in
 - **field**: the name of the field to pick the data do send back; it can be in the long dot notation format as "Table.Field", which allows one to retrieve data from related records (see below)
 - **formula**: instead of a field, it is possible to return a calculated value; this attribute can be any valid 4D Formula that returns a string value; when executed, the current record from the selected set is in memory, as well as any related one records
 - **joinFK** & **joinPK**: those attributes indicate a field in the 'main' table (_joinFK_) and one in a related table (_joinPK_); those values must be in the long dot notation format, and are used to retrieve a related record (examples below)
+
+The **REST_GetRecords** response is a JSON object with the following attributes:
+- **table**: the 4D Table number
+- **total**: the total number of records in the Table
+- **selected**: the total number of records selected by applying the **QueryString** and the **FilterOptions**
+- **records**: an Array of JSON objects with all fields as indicated in the request's **Columns** argument; it will also include an additional attribute, "**_recnum**", with the record's _record number_ in the database
+
+
+***
 
 Here is a sample request:
 
