@@ -1,4 +1,4 @@
-The **REST_LoadData** HTTP Request is used to retrieve one single record from a 4D Database. It takes a Table Name and Record Number to retrieve the record data to be sent back
+The **REST_LoadData** HTTP Request is used to retrieve one single record from a 4D Database. It takes a Table Name and Record Number to retrieve the record data to be sent back.
 
 The POST request payload must include the following arguments/attributes:
 - **TableName**: name of the table to get the record from
