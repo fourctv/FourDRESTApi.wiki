@@ -18,7 +18,7 @@ If set, the **CallBackMethod** will be executed after the record has been retrie
 The **VariablesList** is a JSON object with the following attributes:
 - **table**: name of the table to get the record from
 - **recnum**: the database record number to be updated/deleted; not needed when adding a new record to the Database
-- **timestamp**: _(optional)_ the _**timestamp**_ value for the current record (see Time Stamp handling [[here|time_stamp_handling]]), used for an **update** action
+- **timestamp**: _(optional)_ the _**timestamp**_ value for the current record (see Time Stamp handling [here](#time_stamp_handling)), used for an **update** action
 - **fields**: a JSON object, which lists all the fields & data to populate the selected record; each property/attribute in the object will correspond to a field to e populated; the property name corresponds to the Field name, and the property value is the value to set in that field.
 
 The **REST_PostData** response is a JSON object with the following properties:
@@ -50,4 +50,6 @@ And the response to the request above would look something like:
 
 ![https://gyazo.com/f4cc76bd8c6d1ea5c11d315671131aeb](https://i.gyazo.com/f4cc76bd8c6d1ea5c11d315671131aeb.png)
 
-## Time Stamp Handling
+## <a name="time_stamp_handling">Time Stamp Handling</a>
+
+blah...
