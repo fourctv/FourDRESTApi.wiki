@@ -2,7 +2,7 @@ The **REST_GetRecords** HTTP Request is used to retrieve a set of records from a
 
 The POST request payload must include the following arguments/attributes:
 - **TableName**: name of the table to get records from
-- **QueryString**: a JS44D query string (see documentation here)
+- **QueryString**: a JS44D query string (see documentation [here](https://github.com/fourctv/FourDRESTApi/wiki/The-Powerful-Query-String))
 - **Columns**: a JSON Array describing columns and data to retrieve for each record resulting from the query _(Base64 encoded)_
 - **StartRec**: starting record # to return, from the resulting record set
 - **NumRecs**: max # of records to return, from the resulting record set (if empty or set to -1, indicates the total numer of records selected)
