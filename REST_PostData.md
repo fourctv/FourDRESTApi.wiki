@@ -2,8 +2,8 @@ The **REST_PostData** HTTP Request is used to create, update or delete one singl
 
 The POST request payload must include the following arguments/attributes:
 - **TableName**: name of the table to get the record from
-- **RecordNum**: the number of the record to be updated/deleted; not needed when adding a new record to the Database
-- **Action**: the action to be performed, whose values can be:
+- **RecordNum**: the database record number to be updated/deleted; not needed when adding a new record to the Database
+- **Action**: the action to be performed:
   - **Add**: to add a new record to the Database
   - **Update**: to update a selected record in the Database
   - **Delete**: to delete a selected record from the Database
@@ -16,22 +16,38 @@ The Table name must be a valid table in the host database structure, and the Rec
 If set, the **CallBackMethod** will be executed after the record has been retrieved for a delete action, or before the record is saved, for insert/updated.
 
 The **VariablesList** is a JSON object with the following attributes:
+- **table**: name of the table to get the record from
+- **recnum**: the database record number to be updated/deleted; not needed when adding a new record to the Database
+- **timestamp**: _(optional)_ the _**timestamp**_ value for the current record (see Time Stamp handling [here](#here)), used for an **update** action
 - **fields**: a JSON object, which lists all the fields & data to populate the selected record; each property/attribute in the object will correspond to a field to e populated; the property name corresponds to the Field name, and the property value is the value to set in that field.
 
-The **REST_LoadData** response is a JSON object whose attributes correspond to each of the Fields/Values listed in the **VariablesList**. Each attribute in the response object are named according to the **name** attribute in the corresponding **VariablesList** entry.
+The **REST_PostData** response is a JSON object with the following properties:
+- **returnCode**: the operation's return code, where "**OK**" means the operation was executed successfully; in case of any error, this attribute will return an error message; some examples are:
+  - *Record not in database! Nothing to delete*: the record indicated in the request does not exist in the database
+  - *Record in use in the database, cannot be deleted...*: that means that there are dependent records in the database, that is, the selected record has related many children, and thus cannot be deleted as that would affect the database's relational integrity
+  - *Record is locked by some other user updating the same data...*: record could not be updated/deleted as it was locked by another user
+  - *...record aleady in the database, duplicates not allowed...*: insert/update actions validate record contents and reject duplicates for **unique** fields
+  - *... **field** is mandatory...*: insert/update actions validate record contents and make sure all required/mandatory fields are indeed populated
+- **recordNum**: the inserted/updated/deleted record number; useful for insert operations as it returns the newly inserted record number
+- **recordID**: the inserted/updated record ID, the value for the table's primary key field
+- **timeStamp**: the inserted/updated record time stamp (see Time Stamp handling [here](#time_stamp_handling))
 
 ***
 
-Here is a sample request:
+## Sample Request
 
 ![https://gyazo.com/6554496ff6e2a15daa1b0e38a27f942f](https://i.gyazo.com/6554496ff6e2a15daa1b0e38a27f942f.png)
 
 The **VariablesList** in the request above, which are sent Base64 encoded, correspond to the following JSON string:
 ```
-{"table":"Location","recnum":0,"timeStamp":"2017/08/10;14:48:31;admin;46.189.216.200;Web Process;Administrator;WIN-4K8CMNVUHRO",
+{"table":"Location",
+"recnum":0,
+"timeStamp":"2017/08/10;14:48:31;admin;46.189.216.200;Web Process;Administrator;WIN-4K8CMNVUHRO",
 "fields":{"Location.GeoLocation":"?"}}
 ```
 
 And the response to the request above would look something like:
 
 ![https://gyazo.com/f4cc76bd8c6d1ea5c11d315671131aeb](https://i.gyazo.com/f4cc76bd8c6d1ea5c11d315671131aeb.png)
+
+## Time Stamp Handling
