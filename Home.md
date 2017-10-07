@@ -6,4 +6,4 @@ Each HTTP Service (request entry point) provided by the Component is documented 
 
 4D RESTApi assumes your database has some special Fields in all (most) tables, and those fields get some special treatment, and that is documented [here](https://github.com/fourctv/FourDRESTApi#special-database-fields).
 
-The Component provides very powerful query capabilities which can are documented [here](). 
+The Component provides very powerful query capabilities which can are documented [here](https://github.com/fourctv/FourDRESTApi/wiki/The-Powerful-Query-String). 
