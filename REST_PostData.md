@@ -30,7 +30,7 @@ The **REST_PostData** response is a JSON object with the following properties:
   - *... **field** is mandatory...*: insert/update actions validate record contents and make sure all required/mandatory fields are indeed populated
 - **recordNum**: the inserted/updated/deleted record number; useful for insert operations as it returns the newly inserted record number
 - **recordID**: the inserted/updated record ID, the value for the table's primary key field
-- **timeStamp**: the inserted/updated record time stamp (see Time Stamp handling [[here|time_stamp_handling]])
+- **timeStamp**: the inserted/updated record time stamp (see Time Stamp handling [here](#time_stamp_handling))
 
 ***
 
