@@ -26,6 +26,7 @@ The **REST_PostData** response is a JSON object with the following properties:
   - *Record not in database! Nothing to delete*: the record indicated in the request does not exist in the database
   - *Record in use in the database, cannot be deleted...*: that means that there are dependent records in the database, that is, the selected record has related many children, and thus cannot be deleted as that would affect the database's relational integrity
   - *Record is locked by some other user updating the same data...*: record could not be updated/deleted as it was locked by another user
+  - *Record has been modified by another user...*: *timeStamp* value does not match the record, indicating the record might have been modified by another user ([see](#time-stamp-handling)); *this behavior is disable by default*
   - *...record aleady in the database, duplicates not allowed...*: insert/update actions validate record contents and reject duplicates for **unique** fields
   - *... **field** is mandatory...*: insert/update actions validate record contents and make sure all required/mandatory fields are indeed populated
 - **recordNum**: the inserted/updated/deleted record number; useful for insert operations as it returns the newly inserted record number
@@ -52,4 +53,11 @@ And the response to the request above would look something like:
 
 ## Time Stamp Handling
 
-blah...
+A field named as **TimeStamp**, if present on the record structure, will be automatically populated on **inserts** or **updates**, and it will hold a special Time Stamp string with the following format: 
+```
+YYYY/MM/DD;HH:MM:SS;username;client IP address;web process name;current machine owner;current machine name
+```
+
+Example: `2017/10/07;20:32:08;admin;189.32.13.130;Web Process;Administrator;WIN-4K8CMNVUHRO`
+
+You can enable/disable _(by modifying the code in **REST_PostData**)_ some special handling of the **TimeStamp** field, that enables additional validation on **updates**, where the **TimeStamp** value sent on an **update** request is matched to the current value in the record to update. If values do not match the update will be rejected, on the basis that user might be trying to update a different instance of that record.
