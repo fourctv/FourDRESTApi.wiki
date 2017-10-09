@@ -2,7 +2,7 @@ The **REST_GetRecords** HTTP Request is used to retrieve a set of records from a
 
 The POST request payload must include the following arguments/attributes:
 - **TableName**: name of the table to get records from
-- **QueryString**: a JS44D query string (see documentation [here](https://github.com/fourctv/FourDRESTApi/wiki/The-Powerful-Query-String))
+- **QueryString**: a JS44D query string (see documentation [here](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String))
 - **Columns**: a JSON Array describing columns and data to retrieve for each record resulting from the query _(Base64 encoded)_
 - **StartRec**: starting record # to return, from the resulting record set
 - **NumRecs**: max # of records to return, from the resulting record set (if empty or set to -1, indicates the total numer of records selected)
@@ -12,6 +12,8 @@ The POST request payload must include the following arguments/attributes:
 The Table name must be a valid table in the host database structure.
 
 The JS44D **QueryString** is used to select the records to return. To that selection the **FilterOptions**, if non empty, will be applied to eventually further reduce the selected record set. The **OrderBy** instruction, again if not empty, is then applied to the final record set. **StartRec** and **NumRecs** are then used to delimit the records to be sent back in the request's response.
+
+Both **QueryString** and **FilterOptions** are documented in [The JS44D Query String](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) page.
 
 **StartRec** and **NumRecs** are useful if you want to implement paging when retrieving records from the database. It is used to define the portion of records to return from the selected record set.
 
