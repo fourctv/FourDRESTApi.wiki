@@ -39,7 +39,7 @@ Query records in the *Theater* table, where field *TheaterName* contains the str
 ```
 {"query":["Theater.RecordID;=;3;AND"]}
 ```
-Query records in the *Theather* table, where field * RecordID* is equal to **"3"**
+Query records in the *Theather* table, where field *RecordID* is equal to **"3"**
 
 ```
 {"query":[
@@ -47,14 +47,14 @@ Query records in the *Theather* table, where field * RecordID* is equal to **"3"
           "Theater.Description;contains;Weston;AND"
           ]}
 ```
-Query records in the *Theather* table, where field *TheaterName* begins with string **"AMC"**, and field *Description* is contains string **"Weston"**
+Query records in the *Theather* table, where field *TheaterName* begins with string **"AMC"**, and field *Description* contains string **"Weston"**
 
 ## Complex Queries
 ```
 {"joinTable":"Parts", "joinFK":"Parts.CommercialID", "joinPK":"Commercial.CommercialID",
    "join":["Parts.CommercialID;#;;AND", "Parts.HSMSFilename;ends with;.mp4;AND"]}
 ```
-In this example, there is a relate between **Commercial** and **Parts** tables, where **Parts** is the many table. The query looks for records in **Parts** where field *CommercialID* is non-empty and field *HSMSFilename* ends with string ".mp4". *Parts* found record set is then joined to *Commercial* by fields *Parts.CommercialID* relating to *Commercial.CommercialID*.
+In this example, there is a relation between **Commercial** and **Parts** tables, where **Parts** is the many table. The query looks for records in **Parts** where field *CommercialID* is non-empty and field *HSMSFilename* ends with string ".mp4". *Parts* found record set is then joined to *Commercial* by fields *Parts.CommercialID* relating to *Commercial.CommercialID*. In summary, the result will those **Commercial** records, whose subordinate *Parts* have an *HSMSFilename* ending in ".mp4".
 
 ```
 {"intersection": [
@@ -62,5 +62,5 @@ In this example, there is a relate between **Commercial** and **Parts** tables, 
                         "join":["Parts.CommercialID;#;;AND", "Parts.HSMSFilename;ends with;.mp4;AND"]}
                   {"query":["Commercial.Status;=;ready]},
 ```
-This is a more complex example that add a query to the *join* above. The resulting *Commercial* record set, will be those records from the *join* above, and that also have field *Status* in the *Commercial* table equal to "ready".
+This is a more complex example that adds a query to the *join* above. The resulting *Commercial* record set will be those records from the *join* above, which also have field *Status* equal to "ready".
 
