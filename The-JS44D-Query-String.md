@@ -1,4 +1,4 @@
-The 4D REST Api Component provides some powerful Query functionality, that is available to **REST_GetRecords** Request.
+The 4D REST Api Component provides some powerful Query functionality, that is available to **REST_GetRecords** Requests.
 
 The **Query String** in a **REST_GetRecords** request is a JSON object with the following format:
 ```
