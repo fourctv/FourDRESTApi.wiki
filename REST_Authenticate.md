@@ -6,7 +6,7 @@ The POST request payload must include the following arguments/attributes:
 
 Both attributes must be Base64 encoded, so not the be easily visible by hackers, and the password must be a MD5 hash of the actual password. That'll prevent the password to be out in the open.
 
-A couple of methods must be present in the host database and set as *shared with components*:
+A couple of methods are called by **REST_Authenticate** must be present in the host database and set as *shared with components*:
 - **users_ValidateUser**: this method takes the **username** and **password** values received by the request, validate them against your application and return *true/false* if username+password are valid.
 - **users_GetUserOptions**: this method takes the **username** as a parameter and returns an Object with the user options/attributes/privileges for your Application. The Object should have at least the following attributes:
   -    _isAdmin_: a boolean indicating if user has Administrator privileges
