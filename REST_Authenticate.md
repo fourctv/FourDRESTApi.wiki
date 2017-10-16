@@ -14,6 +14,7 @@ A couple of methods are called by **REST_Authenticate** must be present in the h
   -    _your own_: any other user privileges or attributes you need for your application
 - **users_GetUserGroups**: this method takes the **username** and a pointer to a Text array as parameters. It should populate the array with the names of all Groups the user is assigned to
 
+*(samples for the methods above can be found in the **Samples** folder)*
 
 The Request returns a JSON object with the following attributes:
 - **valid**: a boolean value to indicate if the user+password were validated
