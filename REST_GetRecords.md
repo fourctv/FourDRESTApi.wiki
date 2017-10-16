@@ -29,8 +29,7 @@ The **REST_GetRecords** response is a JSON object with the following attributes:
 - **selected**: the total number of records selected by applying the **QueryString** and the **FilterOptions**
 - **records**: an Array of JSON objects with all fields as indicated in the request's **Columns** argument; it will also include an additional attribute, "**_recnum**", with the record's _record number_ in the database
 
-
-***
+## Sample Request
 
 Here is a sample request:
 
@@ -52,3 +51,37 @@ The **Columns** in the request above, which are sent Base64 encoded, correspond 
 And the response to the request above would look something like:
 
 ![https://gyazo.com/3c59ff5a8540718b3b3601a60f282c22](https://i.gyazo.com/3c59ff5a8540718b3b3601a60f282c22.png)
+
+## More Examples
+
+### A) Using Related Fields
+
+![https://gyazo.com/2de939e851dd83619921c6ce99ddb68f](https://i.gyazo.com/2de939e851dd83619921c6ce99ddb68f.png)
+
+The **Columns** in the request above, which are sent Base64 encoded, correspond to the following JSON string:
+```
+[{"name":"RecordID","field":"ViewerContent.RecordID"},
+{"name":"FeatureID","field":"ViewerContent.FeatureID"},
+{"name":"UserID","field":"ViewerContent.UserID"},
+{"name":"IMDBTitle","field":"Features.IMDBTitle"},
+{"name":"PosterURL","field":"Features.PosterURL"},
+{"name":"JustWatchID","field":"Features.JustWatchID"},
+{"name":"TMDBID","field":"Features.TMDBID"},
+{"name":"MGCCI","field":"ViewerContent.MGCCI"},
+{"name":"MGEQI","field":"ViewerContent.MGEQI"},
+{"name":"MGPAI","field":"ViewerContent.MGPAI"},
+{"name":"MGPEI","field":"ViewerContent.MGPEI"},
+{"name":"MGPVR","field":"ViewerContent.MGPVR"},
+{"name":"MGNQI","field":"ViewerContent.MGNQI"},
+{"name":"Feedback_Content","field":"ViewerContent.Feedback_Content"},
+{"name":"Feedback_Style","field":"ViewerContent.Feedback_Style"},
+{"name":"Feedback_Theme","field":"ViewerContent.Feedback_Theme"},
+{"name":"Feedback_Narrative","field":"ViewerContent.Feedback_Narrative"},
+{"name":"Feedback_Execution","field":"ViewerContent.Feedback_Execution"}]
+```
+
+Notice that some of the columns being retrieved com from related tables. The request's table is *ViewerContent*, and some columns come from a *Features* table. The Component uses the relation defined in the structure to retrieve *Features* record that relates to a *ViewerContent* record.
+
+The response JSON would look like this:
+
+![https://gyazo.com/3115a846292a926d7b539f656da41873](https://i.gyazo.com/3115a846292a926d7b539f656da41873.png)
