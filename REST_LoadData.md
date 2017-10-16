@@ -24,7 +24,7 @@ The **REST_LoadData** response is a JSON object whose attributes correspond to e
 
 ***
 
-Here is a sample request:
+## Sample request:
 
 ![https://gyazo.com/f13e309d0bc95140c1d5cd3e5053e33d](https://i.gyazo.com/f13e309d0bc95140c1d5cd3e5053e33d.png)
 
