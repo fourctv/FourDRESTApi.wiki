@@ -58,7 +58,9 @@ Query records in the *Theather* table, where field *RecordID* is equal to **"3"*
 Query records in the *Theather* table, where field *TheaterName* begins with string **"AMC"**, and field *Description* contains string **"Weston"**
 
 ## Complex Queries
+
 ### A Join Query
+
 ```
 {"joinTable":"Parts", "joinFK":"Parts.CommercialID", "joinPK":"Commercial.CommercialID",
    "join":["Parts.CommercialID;#;;AND", "Parts.HSMSFilename;ends with;.mp4;AND"]}
@@ -66,6 +68,7 @@ Query records in the *Theather* table, where field *TheaterName* begins with str
 In this example, there is a relation between **Commercial** and **Parts** tables, where **Parts** is the many table. The query looks for records in **Parts** where field *CommercialID* is non-empty and field *HSMSFilename* ends with string ".mp4". *Parts* found record set is then joined to *Commercial* by fields *Parts.CommercialID* relating to *Commercial.CommercialID*. In summary, the result will those **Commercial** records, whose subordinate *Parts* have an *HSMSFilename* ending in ".mp4".
 
 ### An Intersection Query
+
 ```
 {"intersection": [
                   {"joinTable":"Parts", "joinFK":"Parts.CommercialID", "joinPK":"Commercial.CommercialID",
@@ -75,6 +78,7 @@ In this example, there is a relation between **Commercial** and **Parts** tables
 This is a more complex example that adds a query to the *join* above. The resulting *Commercial* record set will be those records from the *join* above, which also have field *Status* equal to "ready".
 
 ### A Custom Query
+
 ```
 {"custom":"MGSEFilterViewerContent","tableName":"Features","filter":"control","userID":2,"profileID":0}
 ```
