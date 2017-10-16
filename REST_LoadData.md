@@ -6,7 +6,7 @@ The POST request payload must include the following arguments/attributes:
 - **CallBackMethod**: _(optional)_ a 4D expression to be executed after the record has been retrieved, and before assembling the response
 - **VariablesList**: a JSON Array describing fields and data from the selected record to return _(Base64 encoded)_
 
-The Table name must be a valid table in the host database structure, and the Record Number must exist in the database, otherwise an empty object will be returned.
+The **TableName** must be a valid table in the host database structure, and the Record Number must exist in the database, otherwise an empty object will be returned.
 
 If set, the **CallBackMethod** will be executed after the record has been retrieved. That allows for additional information to be made available when populating the response _(e.g. to retrieve related records)_.
 
