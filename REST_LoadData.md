@@ -2,7 +2,7 @@ The **REST_LoadData** HTTP Request is used to retrieve one single record from a 
 
 The POST request payload must include the following arguments/attributes:
 - **TableName**: name of the table to get the record from
-- **RecordNum**: the number of the record to be retrieved
+- **RecordNum**: the 4D database number of the record to be retrieved
 - **CallBackMethod**: _(optional)_ a 4D expression to be executed after the record has been retrieved, and before assembling the response
 - **VariablesList**: a JSON Array describing fields and data from the selected record to return _(Base64 encoded)_
 
