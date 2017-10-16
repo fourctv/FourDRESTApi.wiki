@@ -28,7 +28,7 @@ The **REST_LoadData** response is a JSON object whose attributes correspond to e
 
 ![https://gyazo.com/f13e309d0bc95140c1d5cd3e5053e33d](https://i.gyazo.com/f13e309d0bc95140c1d5cd3e5053e33d.png)
 
-The **VariablesList** in the request above, which are sent Base64 encoded, correspond to the following JSON string:
+The **VariablesList** in the request above, which is sent Base64 encoded, correspond to the following JSON string:
 ```
 [{"name":"RecordID","field":"Location.RecordID"},
 {"name":"CreationDate","field":"Location.CreationDate"},
@@ -44,3 +44,69 @@ The **VariablesList** in the request above, which are sent Base64 encoded, corre
 And the response to the request above would look something like:
 
 ![https://gyazo.com/f4cc76bd8c6d1ea5c11d315671131aeb](https://i.gyazo.com/f4cc76bd8c6d1ea5c11d315671131aeb.png)
+
+## More Examples
+
+### A) Example With Sub-tables
+
+![https://gyazo.com/4027e65f18050667e12bc1399c084950](https://i.gyazo.com/4027e65f18050667e12bc1399c084950.png)
+
+The **VariablesList** in the request above, which is sent Base64 encoded, correspond to the following JSON string:
+```
+[{"name":"ProdCompany","field":"Companies.ShortName"},
+{"name":"SeriesName","field":"Series.IMDBTitle"},
+{"name":"SeasonName","field":"Seasons.IMDBTitle"},
+{"name":"contentProfileList","subTable":"ContentProfile","joinFK":"ContentProfile.FeatureID","joinPK":"Features.FeatureId",
+    "subFields":[{"name":"GeneName","field":"GenomeMap.GeneName"},
+                 {"name":"GeneVector","field":"GenomeMap.Vector"},
+                 {"name":"GeneCluster","field":"GenomeMap.Cluster"},
+                 {"name":"CuratorName","field":"_ShellUsers.UserName"},
+                 {"name":"RecordID","field":"ContentProfile.RecordID"},
+                 {"name":"CreationDate","field":"ContentProfile.CreationDate"},
+                 {"name":"LastUpdateDate","field":"ContentProfile.LastUpdateDate"},
+                 {"name":"TimeStamp","field":"ContentProfile.TimeStamp"},
+                 {"name":"FeatureID","field":"ContentProfile.FeatureID"},
+                 {"name":"SeasonID","field":"ContentProfile.SeasonID"},
+                 {"name":"SeriesID","field":"ContentProfile.SeriesID"},
+                 {"name":"GeneID","field":"ContentProfile.GeneID"},
+                 {"name":"CuratorID","field":"ContentProfile.CuratorID"},
+                 {"name":"CoordinateValue","field":"ContentProfile.CoordinateValue"}]},
+{"name":"FeatureId","field":"Features.FeatureId"},
+{"name":"SeriesID","field":"Features.SeriesID"},
+{"name":"IMDBID","field":"Features.IMDBID"},
+{"name":"IMDBTitle","field":"Features.IMDBTitle"},
+{"name":"ProdYear","field":"Features.ProdYear"},
+{"name":"ProductionTitle","field":"Features.ProductionTitle"},
+{"name":"EpisodeNumber","field":"Features.EpisodeNumber"},
+{"name":"ProdCompanyID","field":"Features.ProdCompanyID"},
+{"name":"ThemeVector","field":"Features.ThemeVector"},
+{"name":"NarrativeVector","field":"Features.NarrativeVector"},
+{"name":"ContentVector","field":"Features.ContentVector"},
+{"name":"ExecutionVector","field":"Features.ExecutionVector"},
+{"name":"StyleVector","field":"Features.StyleVector"},
+{"name":"CreationDate","field":"Features.CreationDate"},
+{"name":"LastUpdateDate","field":"Features.LastUpdateDate"},
+{"name":"TimeStamp","field":"Features.TimeStamp"},
+{"name":"SeasonID","field":"Features.SeasonID"},
+{"name":"DirectorsList","field":"Features.DirectorsList"},
+{"name":"FeatureCast","field":"Features.FeatureCast"},
+{"name":"isStarCentered","field":"Features.isStarCentered"},
+{"name":"CensorshipRating","field":"Features.CensorshipRating"},
+{"name":"CountryOfOrigin","field":"Features.CountryOfOrigin"},
+{"name":"OrigLanguages","field":"Features.OrigLanguages"},
+{"name":"PosterURL","field":"Features.PosterURL"},
+{"name":"NarrativeType","field":"Features.NarrativeType"},
+{"name":"ActingType","field":"Features.ActingType"},
+{"name":"StarName","field":"Features.StarName"},
+{"name":"isControlFeature","field":"Features.isControlFeature"},
+{"name":"JustWatchID","field":"Features.JustWatchID"},
+{"name":"TMDBID","field":"Features.TMDBID"}]
+```
+
+Please note that some fields come from related tables (first 3 fields), and the request includes a *SubTable*, with data coming from a related many table, *ContentProfile*. And **joinFK** and **joinPK** properties indicate the fields used to retrieve *ContentProfile* records that relate to each *Features* record.
+
+***
+
+The response to the request above would look something like:
+
+![https://gyazo.com/6d203bd45f4dff7b4252efd58df78d7a](https://i.gyazo.com/6d203bd45f4dff7b4252efd58df78d7a.png)
