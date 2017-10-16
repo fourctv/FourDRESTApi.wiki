@@ -16,7 +16,9 @@ A couple of methods are called by **REST_Authenticate** must be present in the h
 
 *(samples for the methods above can be found in the **Samples** folder)*
 
-The Request returns a JSON object with the following attributes:
+***
+
+The **REST_Authenticate** Request will return a JSON object with the following attributes:
 - **valid**: a boolean value to indicate if the user+password were validated
 - **session**: if user+password were authenticated, this property will contain an object with the session information:
   - **options**: the contents of the Object returned by **users_GetUserOptions**
