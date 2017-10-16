@@ -46,10 +46,11 @@ The **VariablesList** in the request above, which are sent Base64 encoded, corre
 "timeStamp":"2017/08/10;14:48:31;admin;46.189.216.200;Web Process;Administrator;WIN-4K8CMNVUHRO",
 "fields":{"Location.GeoLocation":"?"}}
 ```
+This request is updating an existing record and setting field *GeoLocation* to the string `"?"`.
 
-And the response to the request above would look something like:
+The response to the request above would look something like:
 
-![https://gyazo.com/f4cc76bd8c6d1ea5c11d315671131aeb](https://i.gyazo.com/f4cc76bd8c6d1ea5c11d315671131aeb.png)
+![https://gyazo.com/222a82f185fdc21ea6e60b1f4021ca50](https://i.gyazo.com/222a82f185fdc21ea6e60b1f4021ca50.png)
 
 ## Time Stamp Handling
 
@@ -60,4 +61,4 @@ YYYY/MM/DD;HH:MM:SS;username;client IP address;web process name;current machine 
 
 Example: `2017/10/07;20:32:08;admin;189.32.13.130;Web Process;Administrator;WIN-4K8CMNVUHRO`
 
-You can enable/disable _(by modifying the code in **REST_PostData**)_ some special handling of the **TimeStamp** field, that enables additional validation on **updates**, where the **TimeStamp** value sent on an **update** request is matched to the current value in the record to update. If values do not match the update will be rejected, on the basis that user might be trying to update a different instance of that record.
+You can enable _(by modifying the code in **REST_PostData**)_ some special handling of the **TimeStamp** field, that enables additional validation on **updates**. The **TimeStamp** value sent on an **update** request is matched to the current value in the record to be updated. If values do not match the update will be rejected, on the basis that user might be trying to update a different (older?) instance of that record.
