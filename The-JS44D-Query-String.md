@@ -18,16 +18,24 @@ The *query action* property can take different values and the type/content of th
     - "begins with" : field value begins with the "argument"
     - "ends with" : field value ends with the "argument"
     - "contains" : field value contains with the "argument"
-  - **argument**: the argument value to compare the field to; of course it can contain 4D's "@" wildcard
+  - **argument**: the argument value to compare the field to:
+    - if an _alpha_ or _text_ field, the string value to compare to; of course it can contain 4D's "@" wildcard
+    - if a _numeric_ field, the value to compare to
+    - if a _date_ field, the date value to compare to in a `YYYYMMDD` format
+    - if a _time_ field, the time value to compare to in a `hh:mm:ss` format
+    - if a _boolean_ field, a `true` or `false` string value to compare to
   - **connector**: _(optional)_ the query term connector, when multiple query lines are present, and can be **And** or **Or**; if omitted the default value is **And** _(same as 4D)_; _beware that this will be translated to 4D Query lines and thus follows 4D's handling of multiple query lines, where **Or**s must appear before **And**s._
 - **union**: the *query terms* array is a series of query blocks: `{query action:[ query terms ]}`, and the result is the union of all selection sets resulting from each *query block*
 - **intersection**: the *query terms* array is a series of query blocks: `{query action:[ query terms ]}`, and the result is the intersection of all selection sets resulting from each *query block*, that is, only records the match each *query block*
-- **join**: the *query terms* array is a series of query blocks: `{query action:[ query terms ]}`,a and will apply to a separate table to be *joined* to the main table to produce a record selection; a **join** action requires additional properties:
-  - **joinTable**: the name of the table to use for the Join operation, and to which the terms in the *query block* applies
+- **join**: the *query terms* array is a series of query blocks: `{query action:[ query terms ]}`, and they will apply to a separate table to be *joined* to the main table to produce a record selection; a **join** action requires additional properties:
+  - **joinTable**: the name of the table to use for the Join operation, and to which the terms in the *query block* applies to
   - **joinPK**: name of the field in the **one** table, to use in the Join operation
   - **joinFK**: name of the field in the **many** table; the terms in the *query block* will be used to query on the *joinTable* and the result will then be mapped to the main table by joining the *joinPK* and *joinFK* fields
+- **custom**: the property value is the name of a 4D Method that will be called to retrieve the records; additional properties can be present in the object and will be available to the custom Method; the query action object is passed as $1 to the custom method; the method takes the *custom* json object as $1 and should leave a current selection for the target table
 
-The is one special query for All Records, which is `{query:["All"]}`, where the _query term_ is just "All".
+## All Records Query
+
+There is one special query for All Records, which is `{query:["All"]}`, where the _query term_ is just "All".
 
 # Examples
 ## Simple queries
@@ -63,4 +71,3 @@ In this example, there is a relation between **Commercial** and **Parts** tables
                   {"query":["Commercial.Status;=;ready]},
 ```
 This is a more complex example that adds a query to the *join* above. The resulting *Commercial* record set will be those records from the *join* above, which also have field *Status* equal to "ready".
-
