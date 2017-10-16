@@ -61,4 +61,4 @@ YYYY/MM/DD;HH:MM:SS;username;client IP address;web process name;current machine 
 
 Example: `2017/10/07;20:32:08;admin;189.32.13.130;Web Process;Administrator;WIN-4K8CMNVUHRO`
 
-You can enable _(by modifying the code in **REST_PostData**)_ some special handling of the **TimeStamp** field, that enables additional validation on **updates**. The **TimeStamp** value sent on an **update** request is matched to the current value in the record to be updated. If values do not match the update will be rejected, on the basis that user might be trying to update a different (older?) instance of that record.
+You can enable _(by modifying the code in **REST_PostData**)_ some special handling of the **TimeStamp** field, that enables additional validation on **updates**. The **TimeStamp** value sent on an **update** request is matched to the current value in the record to be updated. If values do not match the update will be rejected, on the basis that user might be trying to update a different (older?) instance of that record. (more details [here](https://github.com/fourctv/FourDRESTApi#special-database-fields))
