@@ -1,32 +1,32 @@
 The **REST_PostData** HTTP Request is used to create, update or delete one single record in a 4D Database.
 
 The POST request payload must include the following arguments/attributes:
-- **TableName**: name of the table to get the record from
+- **TableName**: name of the table to act upon
 - **RecordNum**: the database record number to be updated/deleted; not needed when adding a new record to the Database
 - **Action**: the action to be performed:
-  - **Add**: to add a new record to the Database
-  - **Update**: to update a selected record in the Database
-  - **Delete**: to delete a selected record from the Database
-- **CallBackMethod**: _(optional)_ a 4D expression to be executed after the record has been retrieved and populated, and before saving or deleting the record; it allows for additional validation on a delete action, or to populate extra fields on a insert/update action
+  - **Add**: to add a new record to the Table
+  - **Update**: to update a selected record in the Table
+  - **Delete**: to delete a selected record from the Table
+- **CallBackMethod**: _(optional)_ a 4D expression to be executed after the record has been retrieved and populated, and before saving or deleting the record; it allows for additional validation on a delete action, or to populate extra fields on an insert/update action
 - **cascadeDelete**: _(optional)_ for a **delete** action, this attribute (_true/false_) will indicate if the delete action should be a **cascade** delete, or a single record delete action 
 - **VariablesList**: a JSON Array describing fields and the data to create or update a record in the Database _(Base64 encoded)_
 
-The Table name must be a valid table in the host database structure, and the Record Number must exist in the database, for an **update** or **delete** action.
+The **TableName** must be a valid table in the host database structure, and the Record Number must exist in the database, for **update** or **delete** actions.
 
-If set, the **CallBackMethod** will be executed after the record has been retrieved for a delete action, or before the record is saved, for insert/updated.
+If set, the **CallBackMethod** will be executed after the record has been retrieved for a _delete_ action, or before the record is saved, for _insert/update_.
 
 The **VariablesList** is a JSON object with the following attributes:
-- **table**: name of the table to get the record from
-- **recnum**: the database record number to be updated/deleted; not needed when adding a new record to the Database
-- **timestamp**: _(optional)_ the _**timestamp**_ value for the current record (see Time Stamp handling [here](#time-stamp-handling)), used for an **update** action
-- **fields**: a JSON object, which lists all the fields & data to populate the selected record; each property/attribute in the object will correspond to a field to e populated; the property name corresponds to the Field name, and the property value is the value to set in that field.
+- **table**: name of the table to act upon (must match the **TableName** above)
+- **recnum**: the database record number to be updated/deleted; not needed when adding a new record to the Database  (must match the ** RecordNum** above)
+- **timestamp**: _(optional)_ the _**timestamp**_ value for the current record (see Time Stamp handling [here](#time-stamp-handling)), used only on an **update** action
+- **fields**: a JSON object, which lists all the fields & data to populate in the record; each property/attribute in the object will correspond to a field to be populated; the property **name** corresponds to the field name, and the property **value** contains the value to be set in that field.
 
 The **REST_PostData** response is a JSON object with the following properties:
 - **returnCode**: the operation's return code, where "**OK**" means the operation was executed successfully; in case of any error, this attribute will return an error message; some examples are:
   - *Record not in database! Nothing to delete*: the record indicated in the request does not exist in the database
   - *Record in use in the database, cannot be deleted...*: that means that there are dependent records in the database, that is, the selected record has related many children, and thus cannot be deleted as that would affect the database's relational integrity
   - *Record is locked by some other user updating the same data...*: record could not be updated/deleted as it was locked by another user
-  - *Record has been modified by another user...*: *timeStamp* value does not match the record, indicating the record might have been modified by another user ([see](#time-stamp-handling)); *this behavior is disable by default*
+  - *Record has been modified by another user...*: *timeStamp* value does not match the record, indicating the record might have been modified by another user ([see](#time-stamp-handling)); *this behavior is disabled by default*
   - *...record aleady in the database, duplicates not allowed...*: insert/update actions validate record contents and reject duplicates for **unique** fields
   - *... **field** is mandatory...*: insert/update actions validate record contents and make sure all required/mandatory fields are indeed populated
 - **recordNum**: the inserted/updated/deleted record number; useful for insert operations as it returns the newly inserted record number
