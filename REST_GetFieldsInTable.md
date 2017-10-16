@@ -24,7 +24,7 @@ The Request returns a JSON object with the following attributes:
 
 <br/>
 
-Here is a sample payload sent on a call to ** REST_GetFieldsInTable**:
+Here is a sample payload sent on a call to **REST_GetFieldsInTable**:
 
 ![https://gyazo.com/a5076bcfdb421896100ad0455d6c0857](https://i.gyazo.com/a5076bcfdb421896100ad0455d6c0857.png)
 
