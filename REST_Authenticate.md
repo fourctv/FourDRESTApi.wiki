@@ -1,4 +1,4 @@
-The **REST_Authenticate** HTTP POST Request is used to authenticate users to your application. That request **MUST** be called before any other request (*except for REST_GetApplicationVersion*), in order to generate a **Session token** to be included in any further requests.
+The **REST_Authenticate** HTTP POST Request is used to authenticate users to your application. That request **MUST** be called before any other request (*except for REST_GetApplicationVersion*), is sent to 4D. **REST_Authenticate** will generate a **Session token** to must be included in any other requests.
 
 The POST request payload must include the following arguments/attributes:
 - **username**: the user name to authenticate
