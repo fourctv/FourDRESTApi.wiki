@@ -31,7 +31,7 @@ The *query action* property can take different values and the type/content of th
   - **joinTable**: the name of the table to use for the Join operation, and to which the terms in the *query block* applies to
   - **joinPK**: name of the field in the **one** table, to use in the Join operation
   - **joinFK**: name of the field in the **many** table; the terms in the *query block* will be used to query on the *joinTable* and the result will then be mapped to the main table by joining the *joinPK* and *joinFK* fields
-- **custom**: the property value is the name of a 4D Method that will be called to retrieve the records; additional properties can be present in the object and will be available to the custom Method; the query action object is passed as $1 to the custom method; the method takes the *custom* json object as $1 and should leave a current selection for the target table
+- **custom**: the property value is the name of a 4D Method that will be called to retrieve the desired records; additional properties can be present in the object and will be available to the custom Method; the query action object is passed as $1 to the custom method; the method takes the *custom* json object as $1 and should leave a current selection for the target table
 
 ## All Records Query
 
@@ -58,12 +58,14 @@ Query records in the *Theather* table, where field *RecordID* is equal to **"3"*
 Query records in the *Theather* table, where field *TheaterName* begins with string **"AMC"**, and field *Description* contains string **"Weston"**
 
 ## Complex Queries
+### A Join Query
 ```
 {"joinTable":"Parts", "joinFK":"Parts.CommercialID", "joinPK":"Commercial.CommercialID",
    "join":["Parts.CommercialID;#;;AND", "Parts.HSMSFilename;ends with;.mp4;AND"]}
 ```
 In this example, there is a relation between **Commercial** and **Parts** tables, where **Parts** is the many table. The query looks for records in **Parts** where field *CommercialID* is non-empty and field *HSMSFilename* ends with string ".mp4". *Parts* found record set is then joined to *Commercial* by fields *Parts.CommercialID* relating to *Commercial.CommercialID*. In summary, the result will those **Commercial** records, whose subordinate *Parts* have an *HSMSFilename* ending in ".mp4".
 
+### An Intersection Query
 ```
 {"intersection": [
                   {"joinTable":"Parts", "joinFK":"Parts.CommercialID", "joinPK":"Commercial.CommercialID",
@@ -71,3 +73,9 @@ In this example, there is a relation between **Commercial** and **Parts** tables
                   {"query":["Commercial.Status;=;ready]},
 ```
 This is a more complex example that adds a query to the *join* above. The resulting *Commercial* record set will be those records from the *join* above, which also have field *Status* equal to "ready".
+
+### A Custom Query
+```
+{"custom":"MGSEFilterViewerContent","tableName":"Features","filter":"control","userID":2,"profileID":0}
+```
+In this example, the query is performed by a database method named _MGSEFilterViewerContent_. That method uses additional parameters (properties), like _tablename_, _filter_, _userID_ and _profileID_.
