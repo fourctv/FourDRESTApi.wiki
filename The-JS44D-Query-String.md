@@ -8,7 +8,7 @@ The **Query String** in a **REST_GetRecords** request is a JSON object with the 
 The *query action* property can take different values and the type/content of the *query terms* items is dependent on the *query action*. Possible values for the *query action* are:
 - **query**: a simple 4D query, where the items in the *query terms* array are similar to 4D Query lines and have the following format: `table.field; comparator ; argument; [and, or]`. Query line *parts* are separated by **";"**:
   - **table.field**: the 4D field to query on, in the long dot format
-  - **comparator**: the query comparator and can take the following values:
+  - **comparator**: the query comparator, which can take the following values:
     - "=" or "is equal to" : field value must be equal to the "argument"
     - "#" or "is not equal to" : field value must be different than the "argument"
     - ">" or "is greater than" : field value must be greater than the "argument"
