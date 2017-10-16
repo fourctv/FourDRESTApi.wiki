@@ -1,4 +1,4 @@
-The **REST_PostData** HTTP Request is used to create, update or delete one single record from a 4D Database.
+The **REST_PostData** HTTP Request is used to create, update or delete one single record in a 4D Database.
 
 The POST request payload must include the following arguments/attributes:
 - **TableName**: name of the table to get the record from
