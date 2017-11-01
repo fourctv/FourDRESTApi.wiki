@@ -11,7 +11,9 @@ The POST request payload must include the following arguments/attributes:
 
 The Table name must be a valid table in the host database structure.
 
-The JS44D **QueryString** is used to select the records to return. To that selection the **FilterOptions**, if non empty, will be applied to eventually further reduce the selected record set. The **OrderBy** instruction, again if not empty, is then applied to the final record set. **StartRec** and **NumRecs** are then used to delimit the records to be sent back in the request's response.
+The JS44D **QueryString** is used to select the records to return. To that selection the **FilterOptions**, if non empty, will be applied to eventually further reduce the selected record set. 
+
+The **OrderBy** instruction, again if not empty, is then applied to the final record set. **StartRec** and **NumRecs** are then used to delimit the records to be sent back in the request's response.
 
 Both **QueryString** and **FilterOptions** are documented in [The JS44D Query String](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) page.
 
