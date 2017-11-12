@@ -25,6 +25,7 @@ The *query action* property can take different values and the type/content of th
     - if a _time_ field, the time value to compare to in a `hh:mm:ss` format
     - if a _boolean_ field, a `true` or `false` string value to compare to
   - **connector**: _(optional)_ the query term connector, when multiple query lines are present, and can be **And** or **Or**; if omitted the default value is **And** _(same as 4D)_; _beware that this will be translated to 4D Query lines and thus follows 4D's handling of multiple query lines, where **Or**s must appear before **And**s._
+- **sql**: value is a SQL Where clause string, that is used on a QUERY BY SQL on 4D side; _sql query string must follow the requirements and restrictions of a QUERY BY SQL statement, with regards to joins_
 - **union**: the *query terms* array is a series of query blocks: `{query action:[ query terms ]}`, and the result is the union of all selection sets resulting from each *query block*
 - **intersection**: the *query terms* array is a series of query blocks: `{query action:[ query terms ]}`, and the result is the intersection of all selection sets resulting from each *query block*, that is, only records the match each *query block*
 - **join**: the *query terms* array is a series of query blocks: `{query action:[ query terms ]}`, and they will apply to a separate table to be *joined* to the main table to produce a record selection; a **join** action requires additional properties:
