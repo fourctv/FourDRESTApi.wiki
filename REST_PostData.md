@@ -17,7 +17,7 @@ If set, the **CallBackMethod** will be executed after the record has been retrie
 
 The **VariablesList** is a JSON object with the following attributes:
 - **table**: name of the table to act upon (must match the **TableName** above)
-- **recnum**: the database record number to be updated/deleted; not needed when adding a new record to the Database  (must match the ** RecordNum** above)
+- **recnum**: the database record number to be updated/deleted; not needed when adding a new record to the Database  (must match the **RecordNum** above)
 - **timestamp**: _(optional)_ the _**timestamp**_ value for the current record (see Time Stamp handling [here](#time-stamp-handling)), used only on an **update** action
 - **fields**: a JSON object, which lists all the fields & data to populate in the record; each property/attribute in the object will correspond to a field to be populated; the property **name** corresponds to the field name, and the property **value** contains the value to be set in that field.
 
@@ -61,4 +61,4 @@ YYYY/MM/DD;HH:MM:SS;username;client IP address;web process name;current machine 
 
 Example: `2017/10/07;20:32:08;admin;189.32.13.130;Web Process;Administrator;WIN-4K8CMNVUHRO`
 
-You can enable _(by modifying the code in **REST_PostData**)_ some special handling of the **TimeStamp** field, that enables additional validation on **updates**. The **TimeStamp** value sent on an **update** request is matched to the current value in the record to be updated. If values do not match the update will be rejected, on the basis that user might be trying to update a different (older?) instance of that record. (more details [here](https://github.com/fourctv/FourDRESTApi#special-database-fields))
+You can enable _(by modifying the code in **REST_PostData**)_ some special handling of the **TimeStamp** field, that activates additional validation on **updates**. The **TimeStamp** value sent on an **update** request is matched to the current value in the record to be updated. If values do not match the update will be rejected, on the basis that user might be trying to update a different (older?) version of that record. (more details [here](https://github.com/fourctv/FourDRESTApi#special-database-fields))
