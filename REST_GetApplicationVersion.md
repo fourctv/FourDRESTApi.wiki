@@ -4,4 +4,4 @@ Internally the Component will call a host method named **INITGetApplicationVersi
 
 The string returned by that call is sent back as the request response.
 
-_(sample INITGetApplicationVersion can be found in the **Samples** folder_
+_(sample INITGetApplicationVersion can be found in the **[Samples](https://github.com/fourctv/FourDRESTApi/tree/master/Samples)** folder_
