@@ -10,7 +10,7 @@ The *query action* property can take different values and the type/content of th
   - **table.field**: the 4D field to query on, in the long dot format
   - **comparator**: the query comparator, which can take the following values:
     - "=" or "is equal to" : field value must be equal to the "argument"
-    - "#" or "is not equal to" : field value must be different than the "argument"
+    - "#" or "is not equal to" : field value must be different from the "argument"
     - ">" or "is greater than" : field value must be greater than the "argument"
     - ">=" or "is greater than or equal to" : field value must be greater than or equal to the "argument"
     - "<" or "is less than" : field value must be less than the "argument"
@@ -27,7 +27,7 @@ The *query action* property can take different values and the type/content of th
   - **connector**: _(optional)_ the query term connector, when multiple query lines are present, and can be **And** or **Or**; if omitted the default value is **And** _(same as 4D)_; _beware that this will be translated to 4D Query lines and thus follows 4D's handling of multiple query lines, where **Or**s must appear before **And**s._
 - **sql**: value is a SQL Where clause string, that is used on a QUERY BY SQL on 4D side; _sql query string must follow the requirements and restrictions of a QUERY BY SQL statement, with regards to joins_
 - **union**: the *query terms* array is a series of query blocks: `{query action:[ query terms ]}`, and the result is the union of all selection sets resulting from each *query block*
-- **intersection**: the *query terms* array is a series of query blocks: `{query action:[ query terms ]}`, and the result is the intersection of all selection sets resulting from each *query block*, that is, only records the match each *query block*
+- **intersection**: the *query terms* array is a series of query blocks: `{query action:[ query terms ]}`, and the result is the intersection of all selection sets resulting from each *query block*, that is, only records that match each and all *query blocks*
 - **join**: the *query terms* array is a series of query blocks: `{query action:[ query terms ]}`, and they will apply to a separate table to be *joined* to the main table to produce a record selection; a **join** action requires additional properties:
   - **joinTable**: the name of the table to use for the Join operation, and to which the terms in the *query block* applies to
   - **joinPK**: name of the field in the **one** table, to use in the Join operation
@@ -41,12 +41,12 @@ There is one special query for All Records, which is `{query:["All"]}`, where th
 # Examples
 ## Simple queries
 ```
-{"query":["Theater.TheaterName;contains;b;AND"]}
+{"query":["Theater.TheaterName;contains;b"]}
 ```
 Query records in the *Theater* table, where field *TheaterName* contains the string **"b"**
 
 ```
-{"query":["Theater.RecordID;=;3;AND"]}
+{"query":["Theater.RecordID;=;3"]}
 ```
 Query records in the *Theather* table, where field *RecordID* is equal to **"3"**
 
@@ -66,7 +66,7 @@ Query records in the *Theather* table, where field *TheaterName* begins with str
 {"joinTable":"Parts", "joinFK":"Parts.CommercialID", "joinPK":"Commercial.CommercialID",
    "join":["Parts.CommercialID;#;;AND", "Parts.HSMSFilename;ends with;.mp4;AND"]}
 ```
-In this example, there is a relation between **Commercial** and **Parts** tables, where **Parts** is the many table. The query looks for records in **Parts** where field *CommercialID* is non-empty and field *HSMSFilename* ends with string ".mp4". *Parts* found record set is then joined to *Commercial* by fields *Parts.CommercialID* relating to *Commercial.CommercialID*. In summary, the result will those **Commercial** records, whose subordinate *Parts* have an *HSMSFilename* ending in ".mp4".
+In this example, there is a relation between **Commercial** and **Parts** tables, where **Parts** is the many table. The query looks for records in **Parts** where field *CommercialID* is non-empty and field *HSMSFilename* ends with string ".mp4". *Parts* found record set is then joined to *Commercial* by fields *Parts.CommercialID* relating to *Commercial.CommercialID*. In summary, the result will be those **Commercial** records, whose subordinate *Parts* have an *HSMSFilename* ending in ".mp4".
 
 ### An Intersection Query
 
@@ -76,11 +76,11 @@ In this example, there is a relation between **Commercial** and **Parts** tables
                         "join":["Parts.CommercialID;#;;AND", "Parts.HSMSFilename;ends with;.mp4;AND"]}
                   {"query":["Commercial.Status;=;ready]},
 ```
-This is a more complex example that adds a query to the *join* above. The resulting *Commercial* record set will be those records from the *join* above, which also have field *Status* equal to "ready".
+This is a more complex example that adds an extra query to the same *join* above. The resulting *Commercial* record set will be those records from the *join* above, but that also have field *Status* equal to "ready".
 
 ### A Custom Query
 
 ```
 {"custom":"MGSEFilterViewerContent","tableName":"Features","filter":"control","userID":2,"profileID":0}
 ```
-In this example, the query is performed by a database method named _MGSEFilterViewerContent_. That method uses additional parameters (properties), like _tablename_, _filter_, _userID_ and _profileID_.
+In this example, the query is performed by a database method named _MGSEFilterViewerContent_. That method takes additional parameters (properties), like _tablename_, _filter_, _userID_ and _profileID_.
