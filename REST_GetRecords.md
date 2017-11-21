@@ -87,3 +87,6 @@ Notice that some of the columns being retrieved come from related tables. The re
 The response JSON would look like this:
 
 ![https://gyazo.com/3115a846292a926d7b539f656da41873](https://i.gyazo.com/3115a846292a926d7b539f656da41873.png)
+
+### B) Using Calculated Values
+TBD
