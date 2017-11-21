@@ -19,17 +19,17 @@ Both **QueryString** and **FilterOptions** are documented in [The JS44D Query St
 
 **StartRec** and **NumRecs** are useful if you want to implement paging when retrieving records from the database. It is used to define the portion of records to return from the selected record set.
 
-The **Columns** array lists the fields, or calculated values, to be sent back in the response. Each entry in the array is a JSON object with the following possible attributes:
-- **name**: the attribute name to use in the response JSON object (usually the field name)
-- **field**: the name of the field to pick the data do send back; it can be in the long dot notation format as "Table.Field", which allows one to retrieve data from related records (see below)
-- **formula**: instead of a field, it is possible to return a calculated value; this attribute can be any valid 4D Formula that returns a string value; when executed, the current record from the selected set is in memory, as well as any related one records
+The **Columns** array lists the fields, or calculated values, to be sent back in the response. Each entry in the array is a JSON object with the following possible attributes/properties:
+- **name**: the attribute's name to use in the response JSON object (usually the field name); this property is mandatory
+- **field**: the name of the field whose contents is to be sent back; it can be in the long dot notation format as "Table.Field", which allows one to retrieve data from related records (see below)
+- **formula**: instead of a field, it is possible to return a calculated value; this attribute can be any valid 4D Formula that returns a string value; when executed, the current record from the selected set is in memory, as well as any related one records, so the 4D expression or method called can assume that those records are available
 - **joinFK** & **joinPK**: those attributes indicate a field in the 'main' table (_joinFK_) and one in a related table (_joinPK_); those values must be in the long dot notation format, and are used to retrieve a related record (examples below)
 
 The **REST_GetRecords** response is a JSON object with the following attributes:
 - **table**: the 4D Table number
 - **total**: the total number of records in the Table
-- **selected**: the total number of records selected by applying the **QueryString** and the **FilterOptions**
-- **records**: an Array of JSON objects with all fields as indicated in the request's **Columns** argument; it will also include an additional attribute, "**_recnum**", with the record's _record number_ in the database
+- **selected**: the total number of records selected, after applying the **QueryString** and the **FilterOptions**
+- **records**: an Array of JSON objects with all fields as indicated in the request's **Columns** argument; it will also include an additional attribute, "**_recnum**", with each record's _record number_ in the database
 
 ## Sample Request
 
@@ -82,7 +82,7 @@ The **Columns** in the request above, which are sent Base64 encoded, correspond 
 {"name":"Feedback_Execution","field":"ViewerContent.Feedback_Execution"}]
 ```
 
-Notice that some of the columns being retrieved com from related tables. The request's table is *ViewerContent*, and some columns come from a *Features* table. The Component uses the relation defined in the structure to retrieve *Features* record that relates to a *ViewerContent* record.
+Notice that some of the columns being retrieved come from related tables. The request's table is *ViewerContent*, and some columns come from a *Features* table. The Component uses the relation defined in the structure to retrieve *Features* record that relates to a *ViewerContent* record.
 
 The response JSON would look like this:
 
