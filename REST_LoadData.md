@@ -8,7 +8,7 @@ The POST request payload must include the following arguments/attributes:
 
 The **TableName** must be a valid table in the host database structure, and the **Record Number** must exist in the database, otherwise an empty object will be returned.
 
-If set, the **CallBackMethod** will be executed after the record has been retrieved. That allows for additional information to be made available when populating the response _(e.g. to retrieve related records)_.
+If set, the **CallBackMethod** will be executed after the record has been retrieved. That allows for additional information to be made available when populating the response _(e.g. to retrieve other records)_.
 
 Before processing the **VariablesList**, all related one records are made available, so one can include related fields in that list. Only relations that are defined in the Database Structure are handled automatically. _For manual relations continue reading._
 
