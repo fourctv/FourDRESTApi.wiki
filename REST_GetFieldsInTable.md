@@ -23,6 +23,7 @@ The Request returns a JSON object with the following attributes:
   - **relatesTo**: if Field has a one-relation to another Field in the database this attribute will contain the related one field name, in the long dot notation ("Table.Field")
 
 <br/>
+
 Only "visible" fields will be listed, that is, any field that is marked as **invisible** will not come up on the field list.
 
 <br/>
