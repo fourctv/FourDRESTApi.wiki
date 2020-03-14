@@ -21,7 +21,7 @@ The **REST_CountRecords** response is a JSON object with the following attribute
 
 Here is a sample request:
 
-![https://gyazo.com/344a369a89993de6b45d6677a97e6499](https://i.gyazo.com/344a369a89993de6b45d6677a97e6499.png)
+![https://gyazo.com/e9031ef12237b4328a0ff43e0adc7a97)
 
 
 And the response to the request above would look something like:
