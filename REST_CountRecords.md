@@ -11,8 +11,6 @@ The JS44D **QueryString** is used to select the record count to return. To that 
 
 Both **QueryString** and **FilterOptions** are documented in [The JS44D Query String](https://github.com/fourctv/FourDRESTApi/wiki/The-JS44D-Query-String) page.
 
-**StartRec** and **NumRecs** are useful if you want to implement paging when retrieving records from the database. It is used to define the portion of records to return from the selected record set.
-
 The **REST_CountRecords** response is a JSON object with the following attributes:
 - **valid**: true or false to indicate if the parameters given are valid or not
 - **selected**: the total number of records selected, after applying the **QueryString** and the **FilterOptions**
