@@ -14,6 +14,7 @@ Both **QueryString** and **FilterOptions** are documented in [The JS44D Query St
 The **REST_CountRecords** response is a JSON object with the following attributes:
 - **valid**: true or false to indicate if the parameters given are valid or not
 - **selected**: the total number of records selected, after applying the **QueryString** and the **FilterOptions**
+- **message**: the error message returned by the request, in case 'valid' is false.
 
 ## Sample Request
 
