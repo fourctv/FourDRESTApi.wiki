@@ -26,4 +26,4 @@ Here is a sample request:
 
 And the response to the request above would look something like:
 
-![https://gyazo.com/3c59ff5a8540718b3b3601a60f282c22](https://i.gyazo.com/3c59ff5a8540718b3b3601a60f282c22.png)
+![https://gyazo.com/96f564d2cf0e3a64dcbd17c7e47dc988](https://i.gyazo.com/96f564d2cf0e3a64dcbd17c7e47dc988.png)
