@@ -64,7 +64,7 @@ Query records in the *Theather* table, where field *TheaterName* begins with str
 
 ```
 {"joinTable":"Parts", "joinFK":"Parts.CommercialID", "joinPK":"Commercial.CommercialID",
-   "join":{"query":["Parts.CommercialID;#;;AND", "Parts.HSMSFilename;ends with;.mp4;AND"]}}
+   "join":"{\"query\":[\"Parts.CommercialID;#;;AND\", \"Parts.HSMSFilename;ends with;.mp4;AND\"]}"}
 ```
 In this example, there is a relation between **Commercial** and **Parts** tables, where **Parts** is the many table. The query looks for records in **Parts** where field *CommercialID* is non-empty and field *HSMSFilename* ends with string ".mp4". *Parts* found record set is then joined to *Commercial* by fields *Parts.CommercialID* relating to *Commercial.CommercialID*. In summary, the result will be those **Commercial** records, whose subordinate *Parts* have an *HSMSFilename* ending in ".mp4".
 
@@ -73,7 +73,7 @@ In this example, there is a relation between **Commercial** and **Parts** tables
 ```
 {"intersection": [
                   {"joinTable":"Parts", "joinFK":"Parts.CommercialID", "joinPK":"Commercial.CommercialID",
-                        "join":{"query":["Parts.CommercialID;#;;AND", "Parts.HSMSFilename;ends with;.mp4;AND"]}}
+                        "join":"{\"query\":[\"Parts.CommercialID;#;;AND\", \"Parts.HSMSFilename;ends with;.mp4;AND\"]}"}
                   {"query":["Commercial.Status;=;ready]},
 ```
 This is a more complex example that adds an extra query to the same *join* above. The resulting *Commercial* record set will be those records from the *join* above, but that also have field *Status* equal to "ready".
